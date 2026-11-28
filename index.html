@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tong Hor Yee — Personal Homepage</title>
+  <style>
+    :root {
+      --bg: #fffdf9;
+      --surface: #ffffff;
+      --ink: #2b2940;
+      --ink-soft: #5c5973;
+      --border: #ece7f6;
+
+      --peach: #ffe3cf;
+      --peach-ink: #9c4a1a;
+      --mint: #d7f7e6;
+      --mint-ink: #176947;
+      --lavender: #ebe2ff;
+      --lavender-ink: #53349b;
+      --sky: #d9f0ff;
+      --sky-ink: #185c8c;
+      --butter: #fff3c4;
+      --shadow: rgba(43, 41, 64, 0.07);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: ui-rounded, "SF Pro Rounded", "Nunito", "Segoe UI", system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 12% 14%, rgba(255, 227, 207, 0.7) 0%, transparent 32%),
+        radial-gradient(circle at 88% 18%, rgba(217, 240, 255, 0.75) 0%, transparent 34%),
+        radial-gradient(circle at 80% 82%, rgba(235, 226, 255, 0.7) 0%, transparent 34%),
+        radial-gradient(circle at 15% 86%, rgba(215, 247, 230, 0.65) 0%, transparent 32%);
+    }
+
+    .page {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 36px 18px 56px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    /* Hero / Intro */
+    .hero {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 28px;
+      padding: 34px 30px;
+      box-shadow: 0 14px 32px var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--butter);
+      color: #6b5300;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 7px 14px;
+      border-radius: 999px;
+    }
+
+    .spark {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #ff9f68;
+    }
+
+    .avatar-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--lavender);
+      color: var(--lavender-ink);
+      font-weight: 700;
+      font-size: 0.84rem;
+      padding: 6px 13px;
+      border-radius: 999px;
+    }
+
+    h1 {
+      font-size: clamp(1.9rem, 5vw, 2.85rem);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+
+    .name-highlight {
+      display: inline-block;
+      background: linear-gradient(180deg, transparent 58%, var(--peach) 58%);
+      padding: 0 4px;
+      border-radius: 6px;
+    }
+
+    .intro {
+      font-size: clamp(1rem, 2.2vw, 1.1rem);
+      color: var(--ink-soft);
+      max-width: 60ch;
+      margin-bottom: 24px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 46px;
+      padding: 11px 20px;
+      border-radius: 16px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .btn-github {
+      background: var(--ink);
+      color: #ffffff;
+      box-shadow: 0 6px 0 #d9d1f0;
+    }
+
+    .btn-github:hover {
+      box-shadow: 0 8px 0 #cfc3ee;
+    }
+
+    .btn-soft {
+      background: var(--sky);
+      color: var(--sky-ink);
+      box-shadow: 0 6px 0 #bfe3fa;
+    }
+
+    /* Learning Section */
+    .section-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 28px;
+      padding: 28px;
+      box-shadow: 0 12px 28px var(--shadow);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    h2 {
+      font-size: clamp(1.3rem, 3vw, 1.55rem);
+      letter-spacing: -0.015em;
+    }
+
+    .section-sub {
+      font-size: 0.9rem;
+      color: var(--ink-soft);
+      font-weight: 600;
+    }
+
+    .learning-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .learn-item {
+      border-radius: 22px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.2s ease;
+    }
+
+    .learn-item:hover {
+      transform: translateY(-3px);
+    }
+
+    .learn-mint {
+      background: var(--mint);
+      color: var(--mint-ink);
+    }
+
+    .learn-lavender {
+      background: var(--lavender);
+      color: var(--lavender-ink);
+    }
+
+    .learn-peach {
+      background: var(--peach);
+      color: var(--peach-ink);
+    }
+
+    .learn-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.72);
+      font-weight: 800;
+      font-size: 0.85rem;
+    }
+
+    .learn-item h3 {
+      font-size: 1.08rem;
+      color: var(--ink);
+    }
+
+    .learn-item p {
+      font-size: 0.92rem;
+      color: var(--ink-soft);
+      line-height: 1.55;
+    }
+
+    /* Footer / Connect */
+    .connect-banner {
+      background: var(--sky);
+      border: 2px solid #cbe7fa;
+      border-radius: 24px;
+      padding: 22px 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .connect-text h2 {
+      font-size: 1.2rem;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+
+    .connect-text p {
+      font-size: 0.92rem;
+      color: var(--sky-ink);
+      font-weight: 500;
+    }
+
+    .github-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: #ffffff;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: none;
+      border: 2px solid rgba(43, 41, 64, 0.08);
+      transition: transform 0.18s ease;
+    }
+
+    .github-pill:hover {
+      transform: translateY(-2px);
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.86rem;
+      color: var(--ink-soft);
+      padding-top: 4px;
+    }
+
+    /* Mobile Friendly Adjustments */
+    @media (max-width: 760px) {
+      .learning-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .page {
+        padding: 20px 14px 40px;
+        gap: 18px;
+      }
+
+      .hero,
+      .section-card {
+        padding: 22px 18px;
+        border-radius: 22px;
+      }
+
+      .actions .btn,
+      .github-pill {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .connect-banner {
+        padding: 20px 18px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <!-- Short Intro -->
+    <section class="hero" aria-label="Introduction">
+      <div class="hero-top">
+        <span class="badge">
+          <span class="spark" aria-hidden="true"></span>
+          Student &amp; Programming Enthusiast
+        </span>
+        <span class="avatar-pill">@hyee277</span>
+      </div>
+
+      <h1>
+        Hi! I&rsquo;m <span class="name-highlight">Tong Hor Yee</span>.
+      </h1>
+
+      <p class="intro">
+        I&rsquo;m a student interested in programming and how software comes together.
+        I love exploring new concepts, turning curiosity into small hands-on projects,
+        and learning a little more every day.
+      </p>
+
+      <div class="actions">
+        <a class="btn btn-github" href="https://github.com/hyee277" target="_blank" rel="noopener noreferrer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"></path>
+          </svg>
+          Visit My GitHub
+        </a>
+        <a class="btn btn-soft" href="#learning">See What I&rsquo;m Learning</a>
+      </div>
+    </section>
+
+    <!-- 3 Things I'm Learning -->
+    <section id="learning" class="section-card" aria-label="3 things I am learning">
+      <div class="section-header">
+        <h2>3 Things I&rsquo;m Learning</h2>
+        <span class="section-sub">Step by step</span>
+      </div>
+
+      <div class="learning-grid">
+        <article class="learn-item learn-mint">
+          <span class="learn-num">01</span>
+          <h3>Web Development</h3>
+          <p>Building responsive, friendly web pages using clean HTML and CSS.</p>
+        </article>
+
+        <article class="learn-item learn-lavender">
+          <span class="learn-num">02</span>
+          <h3>Programming Logic</h3>
+          <p>Practicing problem-solving, core syntax, and writing clear, readable code.</p>
+        </article>
+
+        <article class="learn-item learn-peach">
+          <span class="learn-num">03</span>
+          <h3>Git &amp; Projects</h3>
+          <p>Using Git to track changes and sharing my coding progress on GitHub.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- GitHub Link Banner -->
+    <section class="connect-banner" aria-label="GitHub link">
+      <div class="connect-text">
+        <h2>Follow my coding journey</h2>
+        <p>Check out my repositories and experiments on GitHub.</p>
+      </div>
+      <a class="github-pill" href="https://github.com/hyee277" target="_blank" rel="noopener noreferrer">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"></path>
+        </svg>
+        github.com/hyee277
+      </a>
+    </section>
+
+    <footer>
+      Made by Tong Hor Yee &bull; horyee.github.io
+    </footer>
+  </main>
+</body>
+</html>
