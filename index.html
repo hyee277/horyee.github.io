@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-palette="candy">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,20 +8,55 @@
     :root {
       --bg: #fffdf9;
       --surface: #ffffff;
+      --surface-soft: #faf7ff;
       --ink: #2b2940;
       --ink-soft: #5c5973;
-      --border: #ece7f6;
+      --border: #ebe4f6;
+      --shadow: rgba(43, 41, 64, 0.08);
 
       --peach: #ffe3cf;
-      --peach-ink: #9c4a1a;
+      --peach-strong: #ffbfa0;
+      --peach-ink: #8f4114;
+
       --mint: #d7f7e6;
-      --mint-ink: #176947;
+      --mint-strong: #9ee6c2;
+      --mint-ink: #156242;
+
       --lavender: #ebe2ff;
-      --lavender-ink: #53349b;
+      --lavender-strong: #cbb6ff;
+      --lavender-ink: #513299;
+
       --sky: #d9f0ff;
-      --sky-ink: #185c8c;
+      --sky-strong: #a7d9fb;
+      --sky-ink: #165988;
+
       --butter: #fff3c4;
-      --shadow: rgba(43, 41, 64, 0.07);
+      --accent: #7c5cff;
+      --accent-soft: #ebe2ff;
+    }
+
+    html[data-palette="matcha"] {
+      --bg: #f8fdf9;
+      --surface-soft: #f2fbf5;
+      --border: #d9efe0;
+      --accent: #229968;
+      --accent-soft: #d7f7e6;
+    }
+
+    html[data-palette="peach"] {
+      --bg: #fffaf6;
+      --surface-soft: #fff4ec;
+      --border: #f7dfd0;
+      --accent: #e56b38;
+      --accent-soft: #ffe3cf;
+    }
+
+    html[data-palette="sky"] {
+      --bg: #f7fbff;
+      --surface-soft: #eef7ff;
+      --border: #d7ebfa;
+      --accent: #228be6;
+      --accent-soft: #d9f0ff;
     }
 
     *,
@@ -40,307 +75,642 @@
       font-family: ui-rounded, "SF Pro Rounded", "Nunito", "Segoe UI", system-ui, -apple-system, sans-serif;
       background-color: var(--bg);
       color: var(--ink);
-      line-height: 1.65;
-      min-height: 100vh;
+      line-height: 1.55;
+      min-height: 100dvh;
       overflow-x: hidden;
+      transition: background-color 0.25s ease;
       background-image:
-        radial-gradient(circle at 12% 14%, rgba(255, 227, 207, 0.7) 0%, transparent 32%),
-        radial-gradient(circle at 88% 18%, rgba(217, 240, 255, 0.75) 0%, transparent 34%),
-        radial-gradient(circle at 80% 82%, rgba(235, 226, 255, 0.7) 0%, transparent 34%),
-        radial-gradient(circle at 15% 86%, rgba(215, 247, 230, 0.65) 0%, transparent 32%);
-    }
-
-    .page {
-      max-width: 920px;
-      margin: 0 auto;
-      padding: 36px 18px 56px;
+        radial-gradient(circle at 8% 12%, rgba(255, 227, 207, 0.72) 0%, transparent 28%),
+        radial-gradient(circle at 92% 14%, rgba(217, 240, 255, 0.78) 0%, transparent 30%),
+        radial-gradient(circle at 86% 88%, rgba(235, 226, 255, 0.72) 0%, transparent 30%),
+        radial-gradient(circle at 12% 88%, rgba(215, 247, 230, 0.7) 0%, transparent 28%);
       display: flex;
       flex-direction: column;
-      gap: 24px;
     }
 
-    /* Hero / Intro */
-    .hero {
-      background: var(--surface);
-      border: 2px solid var(--border);
-      border-radius: 28px;
-      padding: 34px 30px;
-      box-shadow: 0 14px 32px var(--shadow);
-      position: relative;
-      overflow: hidden;
+    /* Desktop-fit centered shell */
+    .shell {
+      width: 100%;
+      max-width: 1220px;
+      margin: auto;
+      padding: 20px 28px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
     }
 
-    .hero-top {
+    /* Top Bar */
+    .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 12px;
-      margin-bottom: 18px;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 999px;
+      padding: 10px 18px;
+      box-shadow: 0 8px 22px var(--shadow);
     }
 
-    .badge {
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 0.98rem;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px var(--accent-soft);
+      transition: background-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .palette-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 8px;
+    }
+
+    .palette-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--ink-soft);
+      padding: 0 4px;
+    }
+
+    .swatch {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid #ffffff;
+      cursor: pointer;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.12);
+      transition: transform 0.16s ease, outline-color 0.16s ease;
+      outline: 2px solid transparent;
+    }
+
+    .swatch:hover {
+      transform: scale(1.12);
+    }
+
+    .swatch.active {
+      outline: 2px solid var(--ink);
+      transform: scale(1.08);
+    }
+
+    .swatch-candy { background: linear-gradient(135deg, #cbb6ff, #ffe3cf); }
+    .swatch-matcha { background: linear-gradient(135deg, #9ee6c2, #d7f7e6); }
+    .swatch-peach { background: linear-gradient(135deg, #ffbfa0, #ffe3cf); }
+    .swatch-sky { background: linear-gradient(135deg, #a7d9fb, #d9f0ff); }
+
+    .nav-github {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #ffffff;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.16s ease;
+    }
+
+    .nav-github:hover {
+      transform: translateY(-1px);
+    }
+
+    /* Main Desktop 2-Column Workspace */
+    .desktop-grid {
+      display: grid;
+      grid-template-columns: 1.02fr 1.25fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .col {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 26px;
+      padding: 26px;
+      box-shadow: 0 12px 28px var(--shadow);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    /* Left Column: Hero + Quick Interactive Status */
+    .hero {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .hero-badges {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .pill-student {
       display: inline-flex;
       align-items: center;
       gap: 8px;
       background: var(--butter);
       color: #6b5300;
-      font-weight: 700;
-      font-size: 0.85rem;
-      padding: 7px 14px;
-      border-radius: 999px;
-    }
-
-    .spark {
-      display: inline-block;
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: #ff9f68;
-    }
-
-    .avatar-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--lavender);
-      color: var(--lavender-ink);
-      font-weight: 700;
-      font-size: 0.84rem;
+      font-weight: 800;
+      font-size: 0.82rem;
       padding: 6px 13px;
       border-radius: 999px;
     }
 
+    .wave-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1.5px solid var(--border);
+      background: var(--lavender);
+      color: var(--lavender-ink);
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 6px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 0.16s ease;
+    }
+
+    .wave-btn:hover {
+      transform: translateY(-2px) rotate(-1deg);
+    }
+
+    .wave-btn.pop {
+      animation: wiggle 0.45s ease;
+    }
+
+    @keyframes wiggle {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      30% { transform: rotate(-10deg) scale(1.08); }
+      65% { transform: rotate(10deg) scale(1.08); }
+    }
+
     h1 {
-      font-size: clamp(1.9rem, 5vw, 2.85rem);
-      line-height: 1.18;
-      letter-spacing: -0.02em;
-      margin-bottom: 14px;
+      font-size: clamp(1.95rem, 3.2vw, 2.65rem);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      margin-top: 10px;
     }
 
     .name-highlight {
       display: inline-block;
-      background: linear-gradient(180deg, transparent 58%, var(--peach) 58%);
-      padding: 0 4px;
+      background: linear-gradient(180deg, transparent 56%, var(--peach) 56%);
+      padding: 0 5px;
       border-radius: 6px;
     }
 
     .intro {
-      font-size: clamp(1rem, 2.2vw, 1.1rem);
       color: var(--ink-soft);
-      max-width: 60ch;
-      margin-bottom: 24px;
+      font-size: 1rem;
+      margin-top: 12px;
+      max-width: 52ch;
     }
 
-    .actions {
+    .mood-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 14px;
+      padding: 8px 13px;
+      border-radius: 14px;
+      background: var(--surface-soft);
+      border: 1.5px dashed var(--border);
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--ink-soft);
+      cursor: pointer;
+      width: fit-content;
+      transition: border-color 0.18s ease, transform 0.18s ease;
+      font-family: inherit;
+    }
+
+    .mood-chip:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .mood-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #2bc48a;
+      flex-shrink: 0;
+    }
+
+    .hero-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px;
     }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 9px;
-      min-height: 46px;
-      padding: 11px 20px;
-      border-radius: 16px;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 18px;
+      border-radius: 15px;
+      font-family: inherit;
       font-weight: 700;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       text-decoration: none;
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
     }
 
     .btn:hover {
       transform: translateY(-2px);
     }
 
-    .btn:active {
-      transform: translateY(0);
-    }
-
-    .btn-github {
+    .btn-primary {
       background: var(--ink);
       color: #ffffff;
-      box-shadow: 0 6px 0 #d9d1f0;
+      box-shadow: 0 5px 0 #d8cff2;
     }
 
-    .btn-github:hover {
-      box-shadow: 0 8px 0 #cfc3ee;
-    }
-
-    .btn-soft {
+    .btn-secondary {
       background: var(--sky);
       color: var(--sky-ink);
-      box-shadow: 0 6px 0 #bfe3fa;
+      box-shadow: 0 5px 0 #bce1fa;
     }
 
-    /* Learning Section */
-    .section-card {
-      background: var(--surface);
-      border: 2px solid var(--border);
-      border-radius: 28px;
-      padding: 28px;
-      box-shadow: 0 12px 28px var(--shadow);
-    }
-
-    .section-header {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 18px;
-    }
-
-    h2 {
-      font-size: clamp(1.3rem, 3vw, 1.55rem);
-      letter-spacing: -0.015em;
-    }
-
-    .section-sub {
-      font-size: 0.9rem;
-      color: var(--ink-soft);
-      font-weight: 600;
-    }
-
-    .learning-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
-    }
-
-    .learn-item {
-      border-radius: 22px;
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      transition: transform 0.2s ease;
-    }
-
-    .learn-item:hover {
-      transform: translateY(-3px);
-    }
-
-    .learn-mint {
-      background: var(--mint);
-      color: var(--mint-ink);
-    }
-
-    .learn-lavender {
-      background: var(--lavender);
-      color: var(--lavender-ink);
-    }
-
-    .learn-peach {
-      background: var(--peach);
-      color: var(--peach-ink);
-    }
-
-    .learn-num {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 34px;
-      height: 34px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.72);
-      font-weight: 800;
-      font-size: 0.85rem;
-    }
-
-    .learn-item h3 {
-      font-size: 1.08rem;
-      color: var(--ink);
-    }
-
-    .learn-item p {
-      font-size: 0.92rem;
-      color: var(--ink-soft);
-      line-height: 1.55;
-    }
-
-    /* Footer / Connect */
-    .connect-banner {
-      background: var(--sky);
-      border: 2px solid #cbe7fa;
-      border-radius: 24px;
-      padding: 22px 26px;
+    /* Connect & Mini Motivation Card */
+    .connect-card {
+      background: linear-gradient(135deg, var(--sky) 0%, #eaf6ff 100%);
+      border-color: #c9e6fa;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      flex-wrap: wrap;
       gap: 14px;
+      padding: 20px 24px;
     }
 
-    .connect-text h2 {
-      font-size: 1.2rem;
-      color: var(--ink);
+    .connect-card h2 {
+      font-size: 1.08rem;
       margin-bottom: 2px;
     }
 
-    .connect-text p {
-      font-size: 0.92rem;
+    .connect-card p {
+      font-size: 0.88rem;
       color: var(--sky-ink);
-      font-weight: 500;
+      font-weight: 600;
     }
 
     .github-pill {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      min-height: 44px;
-      padding: 10px 18px;
+      min-height: 42px;
+      padding: 9px 16px;
       border-radius: 999px;
       background: #ffffff;
       color: var(--ink);
-      font-weight: 700;
-      font-size: 0.92rem;
+      font-weight: 800;
+      font-size: 0.88rem;
       text-decoration: none;
       border: 2px solid rgba(43, 41, 64, 0.08);
-      transition: transform 0.18s ease;
+      white-space: nowrap;
+      transition: transform 0.16s ease;
     }
 
     .github-pill:hover {
       transform: translateY(-2px);
     }
 
-    footer {
-      text-align: center;
-      font-size: 0.86rem;
-      color: var(--ink-soft);
-      padding-top: 4px;
+    /* Right Column: Interactive 3 Things I'm Learning */
+    .learning-panel {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
     }
 
-    /* Mobile Friendly Adjustments */
-    @media (max-width: 760px) {
-      .learning-grid {
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .panel-head h2 {
+      font-size: 1.35rem;
+      letter-spacing: -0.015em;
+    }
+
+    .progress-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--ink-soft);
+    }
+
+    .progress-bar-wrap {
+      width: 68px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--border);
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #55c595, #7c5cff);
+      transition: width 0.25s ease;
+    }
+
+    .learning-cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .learn-tab {
+      text-align: left;
+      font-family: inherit;
+      border: 2px solid transparent;
+      border-radius: 20px;
+      padding: 15px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .learn-tab:hover {
+      transform: translateY(-3px);
+    }
+
+    .learn-tab.active {
+      border-color: var(--ink);
+      box-shadow: 0 8px 18px var(--shadow);
+      transform: translateY(-2px);
+    }
+
+    .tab-mint { background: var(--mint); color: var(--mint-ink); }
+    .tab-lavender { background: var(--lavender); color: var(--lavender-ink); }
+    .tab-peach { background: var(--peach); color: var(--peach-ink); }
+
+    .tab-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .tab-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.78);
+      font-weight: 800;
+      font-size: 0.78rem;
+    }
+
+    .tab-status {
+      font-size: 0.72rem;
+      font-weight: 800;
+      opacity: 0.85;
+    }
+
+    .learn-tab h3 {
+      font-size: 0.98rem;
+      color: var(--ink);
+    }
+
+    .learn-tab p {
+      font-size: 0.82rem;
+      color: var(--ink-soft);
+      line-height: 1.45;
+    }
+
+    /* Interactive Detail Box */
+    .detail-box {
+      background: var(--surface-soft);
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+      justify-content: space-between;
+    }
+
+    .detail-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .detail-badge {
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--ink);
+    }
+
+    .detail-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      margin-top: 4px;
+    }
+
+    .detail-desc {
+      font-size: 0.9rem;
+      color: var(--ink-soft);
+    }
+
+    .checklist {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .check-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 13px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.14s ease;
+    }
+
+    .check-btn:hover {
+      border-color: var(--accent);
+      transform: translateX(2px);
+    }
+
+    .check-box {
+      width: 20px;
+      height: 20px;
+      border-radius: 7px;
+      border: 2px solid #c6bedc;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #ffffff;
+      transition: background-color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .check-btn.done {
+      background: #f2fcf6;
+      border-color: #a9e6c4;
+      color: #3a6b52;
+      text-decoration: line-through;
+    }
+
+    .check-btn.done .check-box {
+      background: #2bc48a;
+      border-color: #2bc48a;
+    }
+
+    .footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: var(--ink-soft);
+      padding: 0 6px;
+    }
+
+    /* Confetti particles */
+    .confetti-piece {
+      position: fixed;
+      width: 9px;
+      height: 9px;
+      border-radius: 3px;
+      pointer-events: none;
+      z-index: 999;
+      animation: fall 0.9s ease-out forwards;
+    }
+
+    @keyframes fall {
+      0% {
+        opacity: 1;
+        transform: translate(0, 0) rotate(0deg) scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(var(--dx), var(--dy)) rotate(var(--rot)) scale(0.5);
+      }
+    }
+
+    /* Tablet & Mobile Responsive */
+    @media (max-width: 960px) {
+      body {
+        display: block;
+      }
+
+      .shell {
+        padding: 18px 16px 36px;
+      }
+
+      .desktop-grid {
         grid-template-columns: 1fr;
       }
     }
 
-    @media (max-width: 520px) {
-      .page {
-        padding: 20px 14px 40px;
-        gap: 18px;
+    @media (max-width: 620px) {
+      .topbar {
+        border-radius: 22px;
+        padding: 12px 14px;
       }
 
-      .hero,
-      .section-card {
-        padding: 22px 18px;
+      .learning-cards {
+        grid-template-columns: 1fr;
+      }
+
+      .card {
+        padding: 20px 18px;
         border-radius: 22px;
       }
 
-      .actions .btn,
+      .connect-card {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .hero-actions .btn,
       .github-pill {
         width: 100%;
         justify-content: center;
       }
 
-      .connect-banner {
-        padding: 20px 18px;
+      .footer {
+        justify-content: center;
+        text-align: center;
       }
     }
 
@@ -348,6 +718,7 @@
       *,
       *::before,
       *::after {
+        animation: none !important;
         transition: none !important;
         scroll-behavior: auto !important;
       }
@@ -355,83 +726,376 @@
   </style>
 </head>
 <body>
-  <main class="page">
-    <!-- Short Intro -->
-    <section class="hero" aria-label="Introduction">
-      <div class="hero-top">
-        <span class="badge">
-          <span class="spark" aria-hidden="true"></span>
-          Student &amp; Programming Enthusiast
-        </span>
-        <span class="avatar-pill">@hyee277</span>
+  <div class="shell">
+    <!-- Compact Desktop Header -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Tong Hor Yee</span>
       </div>
 
-      <h1>
-        Hi! I&rsquo;m <span class="name-highlight">Tong Hor Yee</span>.
-      </h1>
+      <div class="topbar-right">
+        <div class="palette-group" role="group" aria-label="Choose pastel palette">
+          <span class="palette-label">Theme</span>
+          <button class="swatch swatch-candy active" type="button" data-palette="candy" title="Candy Pastel" aria-label="Candy pastel theme"></button>
+          <button class="swatch swatch-matcha" type="button" data-palette="matcha" title="Matcha Mint" aria-label="Matcha mint theme"></button>
+          <button class="swatch swatch-peach" type="button" data-palette="peach" title="Warm Peach" aria-label="Warm peach theme"></button>
+          <button class="swatch swatch-sky" type="button" data-palette="sky" title="Soft Sky" aria-label="Soft sky theme"></button>
+        </div>
 
-      <p class="intro">
-        I&rsquo;m a student interested in programming and how software comes together.
-        I love exploring new concepts, turning curiosity into small hands-on projects,
-        and learning a little more every day.
-      </p>
-
-      <div class="actions">
-        <a class="btn btn-github" href="https://github.com/hyee277" target="_blank" rel="noopener noreferrer">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <a class="nav-github" href="https://github.com/hyee277" target="_blank" rel="noopener noreferrer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"></path>
           </svg>
-          Visit My GitHub
+          @hyee277
         </a>
-        <a class="btn btn-soft" href="#learning">See What I&rsquo;m Learning</a>
       </div>
-    </section>
+    </header>
 
-    <!-- 3 Things I'm Learning -->
-    <section id="learning" class="section-card" aria-label="3 things I am learning">
-      <div class="section-header">
-        <h2>3 Things I&rsquo;m Learning</h2>
-        <span class="section-sub">Step by step</span>
+    <!-- Desktop 2-Column Layout -->
+    <main class="desktop-grid">
+      <!-- Left Column -->
+      <div class="col">
+        <section class="card hero" aria-label="Introduction">
+          <div>
+            <div class="hero-badges">
+              <span class="pill-student">Student &bull; Learning to Code</span>
+              <button id="waveBtn" class="wave-btn" type="button" title="Click for a quick hello!">
+                <span aria-hidden="true">&#128075;</span>
+                <span id="waveText">Say Hi!</span>
+              </button>
+            </div>
+
+            <h1>
+              Hi, I&rsquo;m <span class="name-highlight">Tong Hor Yee</span>!
+            </h1>
+
+            <p class="intro">
+              I&rsquo;m a student interested in programming and building useful things on the web.
+              I enjoy breaking down how code works, experimenting with small ideas, and improving step by step.
+            </p>
+
+            <button id="moodBtn" class="mood-chip" type="button" title="Click to cycle coding mood">
+              <span class="mood-dot" aria-hidden="true"></span>
+              <span id="moodText">Currently: Exploring HTML, CSS &amp; JS</span>
+            </button>
+          </div>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://github.com/hyee277" target="_blank" rel="noopener noreferrer">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"></path>
+              </svg>
+              Visit My GitHub
+            </a>
+            <button id="copyBtn" class="btn btn-secondary" type="button">
+              <span id="copyText">Copy GitHub Link</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="card connect-card" aria-label="GitHub profile">
+          <div>
+            <h2>Check out my code</h2>
+            <p>See what I&rsquo;m building and practicing on GitHub.</p>
+          </div>
+          <a class="github-pill" href="https://github.com/hyee277" target="_blank" rel="noopener noreferrer">
+            github.com/hyee277 &rarr;
+          </a>
+        </section>
       </div>
 
-      <div class="learning-grid">
-        <article class="learn-item learn-mint">
-          <span class="learn-num">01</span>
-          <h3>Web Development</h3>
-          <p>Building responsive, friendly web pages using clean HTML and CSS.</p>
-        </article>
+      <!-- Right Column: Interactive 3 Things I'm Learning -->
+      <section class="card learning-panel" aria-label="3 things I am learning">
+        <div class="panel-head">
+          <h2>3 Things I&rsquo;m Learning</h2>
+          <div class="progress-pill" title="Check off milestones below to track progress">
+            <span id="progressLabel">0 / 9 done</span>
+            <span class="progress-bar-wrap" aria-hidden="true">
+              <span id="progressFill" class="progress-bar-fill"></span>
+            </span>
+          </div>
+        </div>
 
-        <article class="learn-item learn-lavender">
-          <span class="learn-num">02</span>
-          <h3>Programming Logic</h3>
-          <p>Practicing problem-solving, core syntax, and writing clear, readable code.</p>
-        </article>
+        <div class="learning-cards" role="tablist" aria-label="Learning topics">
+          <button class="learn-tab tab-mint active" type="button" role="tab" aria-selected="true" data-topic="0">
+            <div class="tab-top">
+              <span class="tab-num">01</span>
+              <span class="tab-status" id="status-0">0/3</span>
+            </div>
+            <h3>Web Development</h3>
+            <p>Responsive layouts with HTML, CSS &amp; JS.</p>
+          </button>
 
-        <article class="learn-item learn-peach">
-          <span class="learn-num">03</span>
-          <h3>Git &amp; Projects</h3>
-          <p>Using Git to track changes and sharing my coding progress on GitHub.</p>
-        </article>
-      </div>
-    </section>
+          <button class="learn-tab tab-lavender" type="button" role="tab" aria-selected="false" data-topic="1">
+            <div class="tab-top">
+              <span class="tab-num">02</span>
+              <span class="tab-status" id="status-1">0/3</span>
+            </div>
+            <h3>Programming Logic</h3>
+            <p>Problem solving &amp; clean fundamentals.</p>
+          </button>
 
-    <!-- GitHub Link Banner -->
-    <section class="connect-banner" aria-label="GitHub link">
-      <div class="connect-text">
-        <h2>Follow my coding journey</h2>
-        <p>Check out my repositories and experiments on GitHub.</p>
-      </div>
-      <a class="github-pill" href="https://github.com/hyee277" target="_blank" rel="noopener noreferrer">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"></path>
-        </svg>
-        github.com/hyee277
-      </a>
-    </section>
+          <button class="learn-tab tab-peach" type="button" role="tab" aria-selected="false" data-topic="2">
+            <div class="tab-top">
+              <span class="tab-num">03</span>
+              <span class="tab-status" id="status-2">0/3</span>
+            </div>
+            <h3>Git &amp; Projects</h3>
+            <p>Version control &amp; shipping to GitHub.</p>
+          </button>
+        </div>
 
-    <footer>
-      Made by Tong Hor Yee &bull; horyee.github.io
+        <div class="detail-box" role="tabpanel" aria-live="polite">
+          <div>
+            <div class="detail-head">
+              <span id="detailBadge" class="detail-badge">Topic 01</span>
+              <span style="font-size: 0.78rem; color: var(--ink-soft); font-weight: 700;">Click items to check them off</span>
+            </div>
+            <h3 id="detailTitle" class="detail-title">Web Development</h3>
+            <p id="detailDesc" class="detail-desc"></p>
+          </div>
+
+          <ul id="checklist" class="checklist"></ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>Made with plain HTML, CSS &amp; JS by Tong Hor Yee</span>
+      <span>horyee.github.io</span>
     </footer>
-  </main>
+  </div>
+
+  <script>
+    (function () {
+      const topics = [
+        {
+          badge: "Topic 01 • Mint Track",
+          title: "Web Development",
+          desc: "Learning how to structure semantic HTML, style playful responsive layouts with CSS, and add interactivity with JavaScript.",
+          tasks: [
+            "Build responsive desktop & mobile layouts",
+            "Practice CSS Grid and Flexbox",
+            "Add DOM interactivity with vanilla JavaScript"
+          ]
+        },
+        {
+          badge: "Topic 02 • Lavender Track",
+          title: "Programming Logic",
+          desc: "Sharpening core problem-solving skills by writing clear functions, understanding data structures, and debugging step by step.",
+          tasks: [
+            "Break problems into smaller functions",
+            "Practice loops, arrays, and conditionals",
+            "Read error messages and debug calmly"
+          ]
+        },
+        {
+          badge: "Topic 03 • Peach Track",
+          title: "Git & Building Projects",
+          desc: "Using Git to save progress cleanly and turning small coding ideas into real pages hosted on GitHub Pages.",
+          tasks: [
+            "Write clear commits and track changes",
+            "Publish personal site on GitHub Pages",
+            "Build and share mini coding experiments"
+          ]
+        }
+      ];
+
+      const STORAGE_KEY = "horyee_learning_checks_v1";
+      const PALETTE_KEY = "horyee_pastel_palette_v1";
+      let checked = {};
+      try {
+        checked = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}") || {};
+      } catch (e) {
+        checked = {};
+      }
+
+      let activeTopic = 0;
+
+      const tabs = document.querySelectorAll(".learn-tab");
+      const detailBadge = document.getElementById("detailBadge");
+      const detailTitle = document.getElementById("detailTitle");
+      const detailDesc = document.getElementById("detailDesc");
+      const checklistEl = document.getElementById("checklist");
+      const progressLabel = document.getElementById("progressLabel");
+      const progressFill = document.getElementById("progressFill");
+
+      function updateProgress() {
+        let totalDone = 0;
+        let totalTasks = 0;
+
+        topics.forEach(function (topic, tIdx) {
+          let topicDone = 0;
+          topic.tasks.forEach(function (_, iIdx) {
+            totalTasks++;
+            if (checked[tIdx + "-" + iIdx]) {
+              topicDone++;
+              totalDone++;
+            }
+          });
+          const statusEl = document.getElementById("status-" + tIdx);
+          if (statusEl) {
+            statusEl.textContent = topicDone + "/" + topic.tasks.length;
+          }
+        });
+
+        progressLabel.textContent = totalDone + " / " + totalTasks + " done";
+        progressFill.style.width = Math.round((totalDone / totalTasks) * 100) + "%";
+      }
+
+      function renderTopic(index) {
+        activeTopic = index;
+        const topic = topics[index];
+
+        tabs.forEach(function (tab, i) {
+          const isActive = i === index;
+          tab.classList.toggle("active", isActive);
+          tab.setAttribute("aria-selected", isActive ? "true" : "false");
+        });
+
+        detailBadge.textContent = topic.badge;
+        detailTitle.textContent = topic.title;
+        detailDesc.textContent = topic.desc;
+        checklistEl.innerHTML = "";
+
+        topic.tasks.forEach(function (label, taskIdx) {
+          const key = index + "-" + taskIdx;
+          const isDone = Boolean(checked[key]);
+
+          const li = document.createElement("li");
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "check-btn" + (isDone ? " done" : "");
+
+          const box = document.createElement("span");
+          box.className = "check-box";
+          box.textContent = isDone ? "\u2713" : "";
+
+          const text = document.createElement("span");
+          text.textContent = label;
+
+          btn.appendChild(box);
+          btn.appendChild(text);
+
+          btn.addEventListener("click", function () {
+            checked[key] = !checked[key];
+            try {
+              localStorage.setItem(STORAGE_KEY, JSON.stringify(checked));
+            } catch (e) {}
+            renderTopic(index);
+            updateProgress();
+            if (checked[key]) {
+              spawnConfetti(btn, 8);
+            }
+          });
+
+          li.appendChild(btn);
+          checklistEl.appendChild(li);
+        });
+      }
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          renderTopic(Number(tab.getAttribute("data-topic")));
+        });
+      });
+
+      // Theme / Pastel Palette Switcher
+      const swatches = document.querySelectorAll(".swatch");
+      function setPalette(name) {
+        document.documentElement.setAttribute("data-palette", name);
+        swatches.forEach(function (s) {
+          s.classList.toggle("active", s.getAttribute("data-palette") === name);
+        });
+        try {
+          localStorage.setItem(PALETTE_KEY, name);
+        } catch (e) {}
+      }
+
+      try {
+        const savedPalette = localStorage.getItem(PALETTE_KEY);
+        if (savedPalette) setPalette(savedPalette);
+      } catch (e) {}
+
+      swatches.forEach(function (swatch) {
+        swatch.addEventListener("click", function () {
+          setPalette(swatch.getAttribute("data-palette"));
+        });
+      });
+
+      // Mood Switcher
+      const moods = [
+        "Currently: Exploring HTML, CSS & JS",
+        "Currently: Practicing coding problems",
+        "Currently: Building small projects for GitHub",
+        "Currently: Learning something new every day"
+      ];
+      let moodIdx = 0;
+      const moodBtn = document.getElementById("moodBtn");
+      const moodText = document.getElementById("moodText");
+      moodBtn.addEventListener("click", function () {
+        moodIdx = (moodIdx + 1) % moods.length;
+        moodText.textContent = moods[moodIdx];
+      });
+
+      // Say Hi Confetti Button
+      const waveBtn = document.getElementById("waveBtn");
+      const waveText = document.getElementById("waveText");
+      const greetings = ["Nice to meet you!", "Welcome!", "Happy coding!", "Say Hi!"];
+      let greetIdx = 0;
+      waveBtn.addEventListener("click", function () {
+        waveBtn.classList.remove("pop");
+        void waveBtn.offsetWidth;
+        waveBtn.classList.add("pop");
+        waveText.textContent = greetings[greetIdx];
+        greetIdx = (greetIdx + 1) % greetings.length;
+        spawnConfetti(waveBtn, 16);
+      });
+
+      // Copy GitHub Link Button
+      const copyBtn = document.getElementById("copyBtn");
+      const copyText = document.getElementById("copyText");
+      copyBtn.addEventListener("click", async function () {
+        const url = "https://github.com/hyee277";
+        try {
+          await navigator.clipboard.writeText(url);
+          copyText.textContent = "Copied URL!";
+          spawnConfetti(copyBtn, 10);
+          setTimeout(function () {
+            copyText.textContent = "Copy GitHub Link";
+          }, 1800);
+        } catch (e) {
+          copyText.textContent = "github.com/hyee277";
+        }
+      });
+
+      function spawnConfetti(originEl, count) {
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        const rect = originEl.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        const colors = ["#ffbfa0", "#9ee6c2", "#cbb6ff", "#a7d9fb", "#ffe082"];
+
+        for (let i = 0; i < count; i++) {
+          const piece = document.createElement("span");
+          piece.className = "confetti-piece";
+          piece.style.left = cx + "px";
+          piece.style.top = cy + "px";
+          piece.style.background = colors[i % colors.length];
+          piece.style.setProperty("--dx", (Math.random() - 0.5) * 140 + "px");
+          piece.style.setProperty("--dy", (Math.random() - 0.8) * 110 + "px");
+          piece.style.setProperty("--rot", Math.round((Math.random() - 0.5) * 360) + "deg");
+          document.body.appendChild(piece);
+          setTimeout(function () {
+            piece.remove();
+          }, 950);
+        }
+      }
+
+      renderTopic(0);
+      updateProgress();
+    })();
+  </script>
 </body>
 </html>
